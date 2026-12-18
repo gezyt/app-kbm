@@ -404,7 +404,7 @@ Aplikasi sudah di-deploy ke production dengan detail sebagai berikut:
 - **SSL**: Let's Encrypt via nginx (proxy ke PM2 process `gezyteach` di port `3002`)
 - **Proses**: dikelola dengan PM2 (`pm2 restart gezyteach`, `pm2 logs gezyteach`)
 
-> **Kredensial login produksi** tidak disimpan di dokumen ini karena repo bersifat publik. Simpan kredensial (email & password akun guru produksi) di password manager Anda. Password default seed lokal (`gezyteach123`) **tidak** dipakai di production — sudah diganti dengan password acak saat seeding awal, dan sebaiknya diganti lagi lewat halaman `/app/profile` setelah login pertama.
+> **Kredensial login produksi** tidak disimpan di dokumen ini karena repo bersifat publik. Simpan kredensial (email & password akun guru produksi) di password manager Anda. Seed tidak lagi punya password bawaan: `SEED_PASSWORD` wajib diisi saat seeding, dan password produksi diganti lagi lewat halaman `/app/profile` setelah login pertama.
 
 **Catatan operasional:**
 - Database SQLite file ada di `~/gezyteach/data/gezyteach.db` di VPS — pastikan folder `data/` masuk rencana backup rutin Anda karena tidak ter-cover git.
