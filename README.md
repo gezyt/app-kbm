@@ -25,18 +25,15 @@ Jalankan migrasi database (membuat `data/gezyteach.db`):
 bun run db:migrate
 ```
 
-Buat akun guru default:
+Buat akun guru pertama (password wajib Anda tentukan sendiri lewat
+environment variable, tidak ada password bawaan):
 
 ```bash
-bun run db:seed
+SEED_PASSWORD="password-kuat-anda" bun run db:seed
 ```
 
-Secara default akun dibuat dengan:
-
-- email: `guru@gezyteach.local`
-- password: `gezyteach123`
-
-Ganti kredensial default lewat environment variable `SEED_EMAIL`, `SEED_PASSWORD`, `SEED_NAME` sebelum menjalankan `db:seed`, atau ubah password setelah login pertama kali.
+Email bawaan `guru@gezyteach.local` dan nama bisa diganti lewat
+`SEED_EMAIL` dan `SEED_NAME`.
 
 ## Menjalankan Aplikasi
 
