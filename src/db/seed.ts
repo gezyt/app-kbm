@@ -2,8 +2,16 @@ import { db } from "./index";
 import { users } from "./schema";
 
 const DEFAULT_EMAIL = process.env.SEED_EMAIL ?? "guru@gezyteach.local";
-const DEFAULT_PASSWORD = process.env.SEED_PASSWORD ?? "gezyteach123";
+const DEFAULT_PASSWORD = process.env.SEED_PASSWORD;
 const DEFAULT_NAME = process.env.SEED_NAME ?? "Guru GezyTeach";
+
+if (!DEFAULT_PASSWORD || DEFAULT_PASSWORD.length < 8) {
+  console.error(
+    "SEED_PASSWORD wajib diisi (minimal 8 karakter). Contoh:\n" +
+      '  SEED_PASSWORD="password-kuat-anda" bun run db:seed',
+  );
+  process.exit(1);
+}
 
 async function main() {
   const existing = await db.query.users.findFirst({
@@ -26,8 +34,7 @@ async function main() {
 
   console.log("User default dibuat:");
   console.log(`  email    : ${DEFAULT_EMAIL}`);
-  console.log(`  password : ${DEFAULT_PASSWORD}`);
-  console.log("Segera ganti password setelah login pertama kali.");
+  console.log("Password sesuai SEED_PASSWORD yang Anda isi.");
 }
 
 main();
